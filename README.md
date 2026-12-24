@@ -13,7 +13,7 @@ Il faut un Windows 64 bits.
 
 ### Si Windows affiche un avertissement
 
-Le message « Windows a protégé votre ordinateur » veut dire que Windows ne connaît pas encore ce logiciel, pas qu'il y a trouvé un virus. Si tu as téléchargé le fichier depuis cette page, clique « Informations complémentaires », puis « Exécuter quand même ». S'il vient d'ailleurs, ne le lance pas.
+Le message « Windows a protégé votre ordinateur » s'affiche parce que Windows ne connaît pas encore ce logiciel. Si tu as téléchargé le fichier depuis cette page, clique « Informations complémentaires », puis « Exécuter quand même ». S'il vient d'ailleurs, ne le lance pas.
 
 Les mots peuvent changer un peu selon ta version de Windows. Si aucun bouton ne permet de continuer, ton Windows refuse les logiciels qu'il ne connaît pas. Ne désactive pas ta protection pour l'installer.
 
