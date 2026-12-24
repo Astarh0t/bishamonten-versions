@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bishamonten by ASTARHOT, tous tes comptes dans une seule fenêtre</title>
-<meta name="description" content="Logiciel de bureau pour Windows : tous tes comptes, rangés par entreprise, dans une seule fenêtre. Passe de l'un à l'autre en un clic, sans te reconnecter.">
+<title>Bishamonten : Passe d'une entreprise à l'autre, d'un réseau à l'autre, sans te reconnecter.</title>
+<meta name="description" content="Tous les réseaux de toutes tes entreprises au même endroit. Plus de mots de passe à retaper, plus de comptes à déconnecter.">
 <meta name="author" content="ASTARHOT">
 <meta name="theme-color" content="#08080c">
 <link rel="icon" href="images/icone.svg" type="image/svg+xml">
-<meta property="og:title" content="Bishamonten by ASTARHOT">
-<meta property="og:description" content="Tous tes comptes. Une seule fenêtre.">
-<meta property="og:url" content="https://astarh0t.github.io/bishamonten-versions/">
-<meta property="og:image" content="https://astarh0t.github.io/bishamonten-versions/images/partage.jpg">
+<meta property="og:title" content="Passe d'une entreprise à l'autre, d'un réseau à l'autre, sans te reconnecter.">
+<meta property="og:description" content="Tous les réseaux de toutes tes entreprises au même endroit. Plus de mots de passe à retaper, plus de comptes à déconnecter.">
+<meta property="og:image" content="https://astarh0t.github.io/bishamonten-versions/images/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bishamonten">
+<meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="polices/sora.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -49,7 +53,7 @@
   /* accueil : le cercle se peint, le guerrier sort de l'encre */
   .accueil { position: relative; isolation: isolate; min-height: min(100svh, 58rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1rem 2rem; padding: 2rem var(--bord); max-width: 118rem; margin-inline: auto; }
   .accueil::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 36%; background: radial-gradient(closest-side, rgba(229,40,26,.2), transparent); }
-  .accueil h1 { font-size: clamp(2.3rem, 4.5vw, 5.3rem); } .accueil h1 span { display: block; }
+  .accueil h1 { font-size: clamp(2.1rem, 3.5vw, 4.2rem); line-height: 1.14; } .accueil h1 span { display: block; } .accueil h1 span:last-child { color: #ff5a3c; }
   .logo { position: relative; width: min(100%, 84svh, 50rem); aspect-ratio: 1; justify-self: center; }
   .logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
   .logo .cercle { -webkit-mask-image: conic-gradient(from 212deg at 48.5% 40%, #000 calc(var(--tour) - 7deg), transparent var(--tour)); mask-image: conic-gradient(from 212deg at 48.5% 40%, #000 calc(var(--tour) - 7deg), transparent var(--tour)); --tour: 367deg; animation: peindre 1.2s .1s cubic-bezier(.65,0,.35,1) backwards; }
@@ -167,8 +171,8 @@
 
 <header class="accueil">
   <div>
-    <h1><span>Tous tes comptes.</span> <span>Une seule fenêtre.</span></h1>
-    <p class="chapeau">Bishamonten range tes réseaux sociaux et tes outils par entreprise. Tu passes de l'un à l'autre en un clic, et ton IA peut y travailler pour toi grâce au connecteur MCP.</p>
+    <h1><span>Passe d'une entreprise à l'autre,</span> <span>d'un réseau à l'autre,</span> <span>sans te reconnecter.</span></h1>
+    <p class="chapeau">Tous les réseaux de toutes tes entreprises au même endroit. Plus de mots de passe à retaper, plus de comptes à déconnecter.</p>
     <div class="actions">
       <a class="telecharger" data-telecharger href="https://github.com/Astarh0t/bishamonten-versions/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Télécharger pour Windows</a>
       <a class="voir" href="#essai">Essayer la démo</a>

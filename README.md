@@ -2,9 +2,9 @@
 
 # Bishamonten
 
-**Tous tes comptes. Une seule fenêtre.**
+**Passe d'une entreprise à l'autre, d'un réseau à l'autre, sans te reconnecter.**
 
-Logiciel de bureau pour Windows : tous tes comptes, rangés par entreprise, dans une seule fenêtre. Chaque compte garde sa propre connexion, et tu passes de l'un à l'autre en un clic.
+Tous les réseaux de toutes tes entreprises au même endroit. Plus de mots de passe à retaper, plus de comptes à déconnecter.
 
 **[Voir la présentation et essayer la démo](https://astarh0t.github.io/bishamonten-versions/)** · **[Télécharger la dernière version](https://github.com/Astarh0t/bishamonten-versions/releases/latest)**
 
