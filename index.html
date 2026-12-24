@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bishamonten by ASTARHOT, tous tes comptes dans une seule fenêtre</title>
+<meta name="description" content="Logiciel de bureau pour Windows : tous tes comptes, rangés par entreprise, dans une seule fenêtre. Passe de l'un à l'autre en un clic, sans te reconnecter.">
+<meta name="author" content="ASTARHOT">
+<meta name="theme-color" content="#08080c">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<meta property="og:title" content="Bishamonten by ASTARHOT">
+<meta property="og:description" content="Tous tes comptes. Une seule fenêtre.">
+<meta property="og:url" content="https://astarh0t.github.io/bishamonten-versions/">
+<meta property="og:image" content="https://astarh0t.github.io/bishamonten-versions/images/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="polices/sora.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: Sora; src: url(polices/sora.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+  @font-face { font-family: Figtree; src: url(polices/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+  @property --tour { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @property --encre { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+  :root {
+    --nuit: #08080c; --encre-noire: #101017; --creme: #fff3e2; --cendre: #b9b3aa; --sceau: #e5281a; --or: #d9a45a; --trait: rgba(255,243,226,.13);
+    --a: #6a96ff; --b: #63e2ff; --bord: clamp(1.25rem, 5vw, 6rem);
+  }
+  * { box-sizing: border-box; }
+  html { overflow-x: clip; scroll-behavior: smooth; background: var(--nuit); }
+  body { margin: 0; color: var(--creme); font: 400 1.0625rem/1.55 Figtree, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img, video { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3, p, figure { margin: 0; }
+  h1, h2, h3 { font-family: Sora, sans-serif; font-weight: 600; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+  h2 { font-size: clamp(2.1rem, 4.3vw, 4.1rem); }
+  h3 { font-size: 1.35rem; letter-spacing: -.02em; }
+  a { color: var(--or); text-underline-offset: .2em; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--or); outline-offset: 3px; border-radius: 6px; }
+  .chapeau { color: var(--cendre); font-size: clamp(1.1rem, 1.35vw, 1.3rem); max-width: 36rem; margin-top: 1.1rem; text-wrap: pretty; }
+  section { padding: clamp(2.4rem, 3.8vw, 4.4rem) var(--bord); max-width: 118rem; margin-inline: auto; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2.1rem; }
+  .telecharger, .voir { display: inline-flex; align-items: center; gap: .7rem; padding: 1.05rem 1.6rem; border-radius: 16px; font-weight: 700; font-size: 1.12rem; line-height: 1; text-decoration: none; transition: background .2s, box-shadow .2s; }
+  .telecharger { background: var(--sceau); color: #fff; }
+  .telecharger:hover { background: #f2392a; box-shadow: 0 12px 50px -8px rgba(229,40,26,.65); }
+  .voir { color: var(--creme); box-shadow: inset 0 0 0 1.5px rgba(255,243,226,.32); }
+  .voir:hover { box-shadow: inset 0 0 0 1.5px var(--creme); }
+  .actions svg { width: 1.2rem; }
+  .precision { color: var(--cendre); font-size: .98rem; margin-top: 1.1rem; }
+
+  /* accueil : le cercle se peint, le guerrier sort de l'encre */
+  .accueil { position: relative; isolation: isolate; min-height: min(100svh, 58rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1rem 2rem; padding: 2rem var(--bord); max-width: 118rem; margin-inline: auto; }
+  .accueil::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 36%; background: radial-gradient(closest-side, rgba(229,40,26,.2), transparent); }
+  .accueil h1 { font-size: clamp(2.3rem, 4.5vw, 5.3rem); } .accueil h1 span { display: block; }
+  .logo { position: relative; width: min(100%, 84svh, 50rem); aspect-ratio: 1; justify-self: center; }
+  .logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .logo .cercle { -webkit-mask-image: conic-gradient(from 212deg at 48.5% 40%, #000 calc(var(--tour) - 7deg), transparent var(--tour)); mask-image: conic-gradient(from 212deg at 48.5% 40%, #000 calc(var(--tour) - 7deg), transparent var(--tour)); --tour: 367deg; animation: peindre 1.2s .1s cubic-bezier(.65,0,.35,1) backwards; }
+  .logo .corps, .logo .nom { --encre: 116%; -webkit-mask-image: linear-gradient(80deg, #000 calc(var(--encre) - 14%), transparent var(--encre)); mask-image: linear-gradient(80deg, #000 calc(var(--encre) - 14%), transparent var(--encre)); animation: encrer .9s .8s cubic-bezier(.65,0,.35,1) backwards; }
+  .logo .nom { animation-delay: 1.5s; }
+  .logo .tete { animation: paraitre .9s .9s cubic-bezier(.22,1,.36,1) backwards; }
+  @keyframes peindre { from { --tour: 0deg; } }
+  @keyframes encrer { from { --encre: 0%; } }
+  @keyframes paraitre { from { opacity: 0; filter: brightness(.1); transform: translateX(-3%) scale(1.04); } }
+
+  .dalle { border-radius: clamp(10px, 1.2vw, 20px); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--trait), 0 60px 140px -50px rgba(229,40,26,.4); }
+  .film { padding-top: 1rem; }
+  .film video { width: 100%; aspect-ratio: 16 / 9; }
+
+  /* essai : la vraie fenêtre, vraiment cliquable */
+  .essai { position: relative; }
+  .tete2 { display: flex; justify-content: space-between; align-items: end; gap: 1rem 3rem; flex-wrap: wrap; }
+  .tete2 .chapeau { margin: 0; max-width: 30rem; }
+  .fenetre { position: relative; margin: 2.4rem auto 0; max-width: calc((100svh - 6rem) * 1.6); aspect-ratio: 16 / 10; border-radius: clamp(8px, 1vw, 16px); overflow: hidden; background: #0a0b11; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 -20px 160px -40px color-mix(in srgb, var(--b) 45%, transparent), 0 60px 160px -30px color-mix(in srgb, var(--a) 60%, transparent); transition: box-shadow .5s; }
+  .fenetre img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fenetre img.venir { animation: venir .22s linear; }
+  .fenetre.volet img.venir { animation: volet .5s cubic-bezier(.65,0,.35,1); }
+  @keyframes venir { from { opacity: 0; } }
+  @keyframes volet { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  .fenetre button { position: absolute; border-radius: 10px; }
+  .fenetre button:hover { box-shadow: 0 0 0 2px var(--b); background: color-mix(in srgb, var(--b) 10%, transparent); }
+  .fenetre button.guide { animation: guide 1.6s ease-in-out infinite; }
+  @keyframes guide { 50% { box-shadow: 0 0 0 3px var(--b), 0 0 26px 4px color-mix(in srgb, var(--b) 60%, transparent); } }
+  .onglets { display: none; }
+
+  .cote { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.8rem, 5vw, 5.5rem); align-items: center; }
+  .cote.droite { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+  .bulles { display: grid; gap: .8rem; margin-top: 2rem; max-width: 30rem; }
+  .bulles p { padding: 1rem 1.25rem; border-radius: 18px; background: #23252f; justify-self: end; border-bottom-right-radius: 5px; }
+  .bulles .reponse { justify-self: start; border-radius: 18px 18px 18px 5px; background: linear-gradient(100deg, #6a96ff, #63e2ff); color: #0a0b11; font-weight: 600; }
+  .note { color: var(--cendre); margin-top: 1.4rem; max-width: 30rem; font-size: 1rem; }
+
+  /* connecteur : la demande traverse les traits, de la conversation jusqu'aux comptes */
+  .schema { display: grid; grid-template-columns: minmax(0, 1.25fr) 2.5rem auto 2.5rem auto 4rem minmax(0, 1.1fr); align-items: center; margin-top: 3rem; }
+  .schema .pile { display: grid; gap: 1rem; }
+  .schema .pile p { padding: 1.1rem 1.3rem; border-radius: 20px; background: #191b24; box-shadow: inset 0 0 0 1px var(--trait); color: var(--cendre); }
+  .schema b { display: block; color: var(--creme); font: 600 1.12rem/1.4 Sora, sans-serif; letter-spacing: -.015em; }
+  .schema .comptes p { background: color-mix(in srgb, var(--a) 13%, #101219); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a) 38%, transparent); display: flex; align-items: center; gap: .7rem; }
+  .schema .comptes b { flex: 1; } .schema .comptes img { width: 1.9rem; height: 1.9rem; }
+  .schema i { height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--or), transparent) 0 0 / 45% 100% no-repeat, rgba(255,243,226,.2); animation: passer 2.4s linear infinite; }
+  @keyframes descendre { from { background-position: 0 -90%, 0 0; } to { background-position: 0 190%, 0 0; } }
+  @keyframes passer { from { background-position: -90% 0, 0 0; } to { background-position: 190% 0, 0 0; } }
+  .schema .prise { padding: .8rem 1.2rem; border-radius: 99px; color: var(--or); font-weight: 700; box-shadow: inset 0 0 0 2px var(--or); white-space: nowrap; }
+  .schema .coeur { text-align: center; } .schema .coeur img { width: clamp(7rem, 11vw, 11rem); height: auto; margin: 0 auto .7rem; border-radius: 50%; box-shadow: 0 0 70px rgba(229,40,26,.5); }
+  .trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; margin-top: 3rem; }
+  .gestes { list-style: none; margin: 1.4rem 0; padding: 0; display: grid; gap: .55rem; }
+  .gestes li { display: flex; align-items: center; gap: .8rem; color: var(--cendre); transition: opacity .25s; }
+  .gestes li::before { content: ""; width: .5rem; height: .9rem; margin: -.2rem .3rem 0; border: solid #2fd07c; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+  .gestes li.attend, .reponse.attend { opacity: .12; }
+  .reponse { transition: opacity .3s; }
+  .suite { position: relative; aspect-ratio: 16 / 10; } .suite img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .suite img.venir { animation: venir .22s linear; }
+
+  .themes { position: relative; }
+  .themes img { width: 100%; }
+  .themes img + img { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--c, 50%)); }
+  .themes::after { content: ""; position: absolute; inset: 0 auto 0 var(--c, 50%); width: 3px; margin-left: -1px; background: var(--sceau); pointer-events: none; }
+  .themes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .themes:focus-within { outline: 3px solid var(--or); outline-offset: 3px; }
+
+  .bas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 7rem); }
+  ol { list-style: none; counter-reset: e; margin: 1.8rem 0 0; padding: 0; }
+  ol li { counter-increment: e; display: grid; grid-template-columns: 3.4rem 1fr; padding: 1.1rem 0; border-top: 1px solid var(--trait); color: var(--cendre); }
+  ol li::before { content: counter(e); font: 300 2.3rem/1 Sora, sans-serif; color: var(--sceau); }
+  ol b { display: block; color: var(--creme); font: 600 1.18rem/1.35 Sora, sans-serif; letter-spacing: -.015em; }
+  .questions { margin-top: 1.8rem; }
+  details { border-top: 1px solid var(--trait); }
+  summary { cursor: pointer; padding: 1.1rem 0; font: 600 1.12rem/1.35 Sora, sans-serif; letter-spacing: -.015em; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--sceau); font-size: 1.5rem; line-height: 1; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding-bottom: 1.1rem; color: var(--cendre); max-width: 40rem; }
+
+  .fin { text-align: center; padding-bottom: 2.5rem; }
+  .fin img { width: 100%; height: auto; border-radius: 50%; box-shadow: 0 0 80px rgba(229,40,26,.4); }
+  .fin .actions { justify-content: center; }
+  .legende { margin: clamp(4rem, 8vw, 7rem) auto 0; max-width: 64rem; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; text-align: left; text-wrap: pretty; }
+  .legende h3 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
+  .legende h3 span { display: inline-block; margin-left: .5em; color: var(--sceau); font: 500 1em/1.2 "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", "Noto Serif JP", serif; letter-spacing: .1em; }
+  .legende p { margin-top: 1.2rem; color: var(--cendre); font-size: 1.12rem; }
+  .legende .sceau { color: var(--or); font-weight: 600; }
+  .anglais { margin: clamp(3.5rem, 7vw, 6rem) auto 0; max-width: 46rem; color: var(--cendre); font-size: 1rem; border-top: 1px solid var(--trait); padding-top: 2rem; }
+  .anglais b { color: var(--creme); }
+  footer { margin-top: 3rem; color: var(--cendre); font-size: .95rem; }
+  footer b { color: var(--or); }
+
+  @media (max-width: 60rem) {
+    .accueil { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 1rem; }
+    .accueil::before { inset: 0 0 40%; }
+    .logo { order: -1; width: min(100%, 27rem); }
+    .cote, .cote.droite, .bas { grid-template-columns: minmax(0, 1fr); }
+    .cote.droite > :last-child { order: -1; }
+    .legende { grid-template-columns: minmax(0, 1fr); text-align: center; } .legende img { width: 10rem; margin: 0 auto; }
+    .trois { grid-template-columns: minmax(0, 1fr); }
+    .schema { grid-template-columns: minmax(0, 1fr); justify-items: center; } .schema .pile { width: 100%; }
+    .schema i { width: 3px; height: 2.2rem; background: linear-gradient(transparent, var(--or), transparent) 0 0 / 100% 45% no-repeat, rgba(255,243,226,.2); animation-name: descendre; }
+  }
+  @media (max-width: 45rem) {
+    /* la fenêtre devient trop petite pour le doigt : des boutons dessous font la même chose */
+    .fenetre button { display: none; }
+    .onglets { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+    .onglets button { padding: .7rem 1rem; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--trait); font-size: 1rem; }
+    .onglets button[aria-pressed=true] { background: linear-gradient(120deg, var(--a), var(--b)); color: #0a0b11; font-weight: 700; }
+    .actions > * { flex: 1 1 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="accueil">
+  <div>
+    <h1><span>Tous tes comptes.</span> <span>Une seule fenêtre.</span></h1>
+    <p class="chapeau">Bishamonten range tes réseaux sociaux et tes outils par entreprise. Tu passes de l'un à l'autre en un clic, et ton IA peut y travailler pour toi grâce au connecteur MCP.</p>
+    <div class="actions">
+      <a class="telecharger" data-telecharger href="https://github.com/Astarh0t/bishamonten-versions/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Télécharger pour Windows</a>
+      <a class="voir" href="#essai">Essayer ici</a>
+    </div>
+    <p class="precision">Version <span data-version>1.0.0</span>, <span data-poids>6,3 Mo</span>, pour Windows 64 bits. <a href="#installer">Comment l'installer</a></p>
+  </div>
+  <div class="logo" role="img" aria-label="Bishamonten">
+    <img class="cercle" src="images/logo-cercle.webp" alt=""><img class="corps" src="images/logo-corps.webp" alt=""><img class="tete" src="images/logo-tete.webp" alt=""><img class="nom" src="images/logo-nom.webp" alt="">
+  </div>
+</header>
+
+<main>
+<section class="film" id="film">
+  <video class="dalle" controls muted playsinline preload="metadata" poster="images/affiche.webp" aria-label="Le film de présentation, sans son"><source src="videos/bishamonten.mp4" type="video/mp4"></video>
+</section>
+
+<section class="essai" id="essai">
+  <div class="tete2"><h2>Clique, c'est le vrai logiciel.</h2><p class="chapeau">Change de compte dans le menu, change d'entreprise à gauche, ou ouvre les Réglages pour relier une IA. Les entreprises, les photos et les pages montrées sont inventées.</p></div>
+  <div class="fenetre" id="fenetre" aria-live="polite"></div>
+  <div class="onglets" id="onglets"></div>
+</section>
+
+<section id="connecteur">
+  <div class="tete2"><h2>Le connecteur MCP&nbsp;: ton&nbsp;IA agit sur tes&nbsp;comptes.</h2><p class="chapeau">Tu relies Claude Desktop ou Codex à Bishamonten une seule fois. Ensuite tu demandes, dans ta conversation habituelle, et l'IA fait le travail dans le logiciel.</p></div>
+  <div class="schema" role="img" aria-label="Claude Desktop et Codex passent par le connecteur MCP, qui transmet à Bishamonten. Bishamonten agit sur les comptes de chaque entreprise.">
+    <div class="pile"><p><b>Claude Desktop</b>Publie la photo sur le TikTok de Studio Nord.</p><p><b>Codex</b>Ouvre l'Instagram de Café Lune.</p></div>
+    <i></i><span class="prise">Connecteur MCP</span><i></i>
+    <div class="coeur"><img src="images/icone.svg" alt="" width="512" height="512"><b>Bishamonten</b></div>
+    <i></i>
+    <div class="pile comptes"><p style="--a:#6a96ff"><b>Studio Nord</b><img src="images/tiktok.svg" alt="" width="48" height="48"><img src="images/instagram.svg" alt="" width="48" height="48"><img src="images/facebook.svg" alt="" width="48" height="48"></p><p style="--a:#ffb867"><b>Café Lune</b><img src="images/instagram.svg" alt="" width="48" height="48"><img src="images/facebook.svg" alt="" width="48" height="48"><img src="images/tiktok.svg" alt="" width="48" height="48"></p><p style="--a:#3fd9a6"><b>Atelier Vega</b><img src="images/linkedin.svg" alt="" width="48" height="48"><img src="images/x.svg" alt="" width="48" height="48"><img src="images/instagram.svg" alt="" width="48" height="48"></p></div>
+  </div>
+  <ol class="trois">
+    <li><div><b>Relie ton IA, une fois</b>Dans les Réglages, ouvre « Outils reliés » et clique « Relier » à côté de Claude Desktop ou de Codex. Claude Desktop te demande de confirmer.</div></li>
+    <li><div><b>Demande, comme d'habitude</b>Écris ce que tu veux dans ta conversation&nbsp;: publier, ouvrir un compte, lire une page, remplir un formulaire.</div></li>
+    <li><div><b>Elle agit sur tes comptes</b>C'est toi qui t'es connecté à tes sites. L'IA ne voit que les comptes que tu autorises, et jamais tes mots de passe.</div></li>
+  </ol>
+</section>
+
+<section class="cote" id="demande">
+  <div>
+    <h2>Demande. Elle publie.</h2>
+    <div class="bulles"><p>Publie nouvelle-collection.jpg sur le TikTok de Studio Nord&nbsp;: «&nbsp;La nouvelle collection est là. #ceramique #faitmain&nbsp;»</p></div>
+    <ul class="gestes" id="gestes"><li>Lister les comptes autorisés</li><li>Aller à une page</li><li>Joindre des fichiers</li><li>Remplir un champ</li><li>Publier</li></ul>
+    <div class="bulles"><p class="reponse">C'est publié sur le TikTok de Studio Nord.</p></div>
+    <div class="actions"><button class="voir" id="rejouer" type="button">Rejouer la demande</button></div>
+  </div>
+  <div class="dalle suite" id="suite"><img loading="lazy" width="2560" height="1600" src="images/ia-envoyee.webp" alt="Le logiciel publie la photo sur le TikTok de Studio Nord."></div>
+</section>
+
+<section class="cote droite">
+  <img class="dalle" loading="lazy" width="2560" height="1600" src="images/coffre-verrouille.webp" alt="Le coffre-fort verrouillé demande le mot de passe maître.">
+  <div>
+    <h2>Un coffre‑fort que l'IA n'ouvre jamais.</h2>
+    <p class="chapeau">Tes identifiants sont chiffrés sur ton PC, rangés par entreprise. Le coffre se referme tout seul au bout de cinq minutes.</p>
+  </div>
+</section>
+
+<section class="cote">
+  <div>
+    <h2>Sombre ou clair.</h2>
+    <p class="chapeau">Chaque entreprise a son nom, son logo et ses couleurs. Fais glisser l'image pour comparer les deux thèmes.</p>
+  </div>
+  <div class="themes dalle"><img loading="lazy" width="2560" height="1600" src="images/nord-tiktok.webp" alt="Le logiciel en thème sombre."><img loading="lazy" width="2560" height="1600" src="images/theme-clair.webp" alt="Le même écran en thème clair."><input type="range" min="0" max="100" value="50" aria-label="Comparer le thème sombre et le thème clair"></div>
+</section>
+
+<section class="bas" id="installer">
+  <div>
+    <h2>L'installer</h2>
+    <ol>
+      <li><div><b>Télécharge le fichier</b>Prends celui qui finit par « -setup.exe », sur la <a href="https://github.com/Astarh0t/bishamonten-versions/releases/latest">dernière version</a>. Il faut un Windows 64 bits.</div></li>
+      <li><div><b>Lance-le</b>Si Windows affiche « Windows a protégé votre ordinateur », la réponse est dans les questions de cette page.</div></li>
+      <li><div><b>Crée ta première entreprise</b>Donne-lui un nom et des couleurs, puis ajoute ses comptes.</div></li>
+    </ol>
+    <div class="actions"><a class="telecharger" data-telecharger href="https://github.com/Astarh0t/bishamonten-versions/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Télécharger pour Windows</a></div>
+  </div>
+  <div class="questions">
+    <details open><summary>Windows affiche un avertissement</summary><p>Il s'affiche parce que Windows ne connaît pas encore ce logiciel. Si tu as téléchargé le fichier depuis cette page, clique « Informations complémentaires », puis « Exécuter quand même ». S'il vient d'ailleurs, ne le lance pas. Si aucun bouton ne permet de continuer, ton Windows refuse les logiciels qu'il ne connaît pas : ne désactive pas ta protection pour l'installer.</p></details>
+    <details><summary>Le mettre à jour</summary><p>Dans les Réglages, clique « Chercher une mise à jour », puis « Mettre à jour ». Le logiciel cherche aussi de lui-même et te prévient quand une version sort. Rien ne s'installe sans ton clic, et une copie de tes données est faite avant.</p></details>
+    <details><summary>Où sont mes données ?</summary><p>Tes entreprises, tes comptes et tes connexions sont rangés sur ton PC. Si tu relies un outil d'IA, il reçoit ce que tu lui permets de voir. Tes sites et ta boîte mail fonctionnent comme d'habitude, par Internet.</p></details>
+    <details><summary>Le désinstaller</summary><p>Passe par la liste des applications de Windows. Tes données restent sur ton PC.</p></details>
+  </div>
+</section>
+
+<section class="fin">
+  <h2>Range tout. Passe à la suite.</h2>
+  <div class="actions"><a class="telecharger" data-telecharger href="https://github.com/Astarh0t/bishamonten-versions/releases/latest">Télécharger pour Windows</a></div>
+  <div class="legende" id="legende">
+    <img src="images/icone.svg" alt="L'emblème de Bishamonten" width="512" height="512">
+    <div><h3>Bishamonten <span lang="ja">毘沙門天</span></h3>
+    <p>Dans la tradition japonaise, Bishamonten est le gardien du Nord et le protecteur des guerriers. En armure, une arme dans une main, il porte dans l'autre une petite pagode&nbsp;: la maison d'un trésor qu'il garde et ne partage qu'avec ceux qui en sont dignes. Il compte aussi parmi les Sept Divinités du Bonheur.</p>
+    <p>Ce logiciel porte son nom&nbsp;: tes comptes réunis sous une même garde, et un coffre que toi seul ouvres.</p>
+    <p class="sceau">Une création Astarhot. Chaque logiciel porte le nom d'une légende.</p></div>
+  </div>
+  <div class="anglais" lang="en"><p><b>In English.</b> Bishamonten is a Windows desktop app that keeps all your accounts in one window, sorted by company. Each account keeps its own sign-in, and you switch in one click. It has an encrypted password vault stored on your PC, and a built-in MCP connector: link Claude Desktop or Codex once, ask in your chat, and the AI works in the accounts you are already signed in to. It never sees your passwords. The app itself is in French.</p></div>
+  <footer>Bishamonten by <b>ASTARHOT</b>. Les marques citées appartiennent à leurs propriétaires.</footer>
+</section>
+</main>
+
+<script>
+// Lien direct vers l'installateur le plus récent ; sans réponse de GitHub, le lien mène à la page des versions.
+fetch("https://api.github.com/repos/Astarh0t/bishamonten-versions/releases/latest").then((r) => r.ok ? r.json() : null).then((v) => {
+  const f = v?.assets?.find((a) => a.name.endsWith("-setup.exe")); if (!f) return;
+  document.querySelectorAll("[data-telecharger]").forEach((a) => { a.href = f.browser_download_url; });
+  document.querySelector("[data-version]").textContent = v.tag_name.replace(/^v/, "");
+  document.querySelector("[data-poids]").textContent = (f.size / 1e6).toFixed(1).replace(".", ",") + " Mo";
+}).catch(() => {});
+
+// L'essai : une vue par écran, et les boutons du logiciel posés à leur vraie place.
+const VUES = {"nord-tiktok":{"nom":"TikTok, Studio Nord","entreprise":"Studio Nord","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["nord-tiktok","TikTok",[88,92,247,58]],["nord-instagram","Instagram",[88,152,247,58]],["nord-facebook","Facebook",[88,212,247,58]],["nord-mail","Boîte mail",[88,468,247,58]],["nord-coffre","Coffre-fort",[88,528,247,58]],["nord-outils","Réglages",[6,746,68,46]]]},"nord-instagram":{"nom":"Instagram, Studio Nord","entreprise":"Studio Nord","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["nord-tiktok","TikTok",[88,92,247,58]],["nord-instagram","Instagram",[88,152,247,58]],["nord-facebook","Facebook",[88,212,247,58]],["nord-mail","Boîte mail",[88,468,247,58]],["nord-coffre","Coffre-fort",[88,528,247,58]],["nord-outils","Réglages",[6,746,68,46]]]},"nord-facebook":{"nom":"Facebook, Studio Nord","entreprise":"Studio Nord","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["nord-tiktok","TikTok",[88,92,247,58]],["nord-instagram","Instagram",[88,152,247,58]],["nord-facebook","Facebook",[88,212,247,58]],["nord-mail","Boîte mail",[88,468,247,58]],["nord-coffre","Coffre-fort",[88,528,247,58]],["nord-outils","Réglages",[6,746,68,46]]]},"lune-instagram":{"nom":"Instagram, Café Lune","entreprise":"Café Lune","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["lune-instagram","Instagram",[88,92,247,58]],["lune-facebook","Facebook",[88,152,247,58]],["lune-tiktok","TikTok",[88,212,247,58]],["nord-outils","Réglages",[6,746,68,46]]]},"lune-facebook":{"nom":"Facebook, Café Lune","entreprise":"Café Lune","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["lune-instagram","Instagram",[88,92,247,58]],["lune-facebook","Facebook",[88,152,247,58]],["lune-tiktok","TikTok",[88,212,247,58]],["nord-outils","Réglages",[6,746,68,46]]]},"lune-tiktok":{"nom":"TikTok, Café Lune","entreprise":"Café Lune","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["lune-instagram","Instagram",[88,92,247,58]],["lune-facebook","Facebook",[88,152,247,58]],["lune-tiktok","TikTok",[88,212,247,58]],["nord-outils","Réglages",[6,746,68,46]]]},"vega-linkedin":{"nom":"LinkedIn, Atelier Vega","entreprise":"Atelier Vega","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["vega-linkedin","LinkedIn",[88,92,247,58]],["vega-x","X",[88,152,247,58]],["vega-instagram","Instagram",[88,212,247,58]],["nord-outils","Réglages",[6,746,68,46]]]},"vega-x":{"nom":"X, Atelier Vega","entreprise":"Atelier Vega","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["vega-linkedin","LinkedIn",[88,92,247,58]],["vega-x","X",[88,152,247,58]],["vega-instagram","Instagram",[88,212,247,58]],["nord-outils","Réglages",[6,746,68,46]]]},"vega-instagram":{"nom":"Instagram, Atelier Vega","entreprise":"Atelier Vega","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["vega-linkedin","LinkedIn",[88,92,247,58]],["vega-x","X",[88,152,247,58]],["vega-instagram","Instagram",[88,212,247,58]],["nord-outils","Réglages",[6,746,68,46]]]},"nord-mail":{"nom":"Boîte mail, Studio Nord","entreprise":"Studio Nord","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["nord-tiktok","TikTok",[88,92,247,58]],["nord-instagram","Instagram",[88,152,247,58]],["nord-facebook","Facebook",[88,212,247,58]],["nord-mail","Boîte mail",[88,468,247,58]],["nord-coffre","Coffre-fort",[88,528,247,58]],["nord-outils","Réglages",[6,746,68,46]]]},"nord-coffre":{"nom":"Coffre-fort, Studio Nord","entreprise":"Studio Nord","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["nord-tiktok","TikTok",[88,92,247,58]],["nord-instagram","Instagram",[88,152,247,58]],["nord-facebook","Facebook",[88,212,247,58]],["nord-mail","Boîte mail",[88,468,247,58]],["nord-coffre","Coffre-fort",[88,528,247,58]],["nord-outils","Réglages",[6,746,68,46]]]},"nord-outils":{"nom":"Réglages, outils reliés","entreprise":"Studio Nord","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["nord-tiktok","TikTok",[88,92,247,58]],["nord-instagram","Instagram",[88,152,247,58]],["nord-facebook","Facebook",[88,212,247,58]],["nord-mail","Boîte mail",[88,468,247,58]],["nord-coffre","Coffre-fort",[88,528,247,58]],["nord-outils","Réglages",[6,746,68,46]],["nord-claude","Relier Claude Desktop",[1140,209,73,46]],["nord-codex","Relier Codex",[1140,278,73,46]]]},"nord-claude":{"nom":"Réglages, outils reliés","entreprise":"Studio Nord","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["nord-tiktok","TikTok",[88,92,247,58]],["nord-instagram","Instagram",[88,152,247,58]],["nord-facebook","Facebook",[88,212,247,58]],["nord-mail","Boîte mail",[88,468,247,58]],["nord-coffre","Coffre-fort",[88,528,247,58]],["nord-outils","Réglages",[6,746,68,46]],["nord-relies","Relier Codex",[1140,278,73,46]]]},"nord-codex":{"nom":"Réglages, outils reliés","entreprise":"Studio Nord","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["nord-tiktok","TikTok",[88,92,247,58]],["nord-instagram","Instagram",[88,152,247,58]],["nord-facebook","Facebook",[88,212,247,58]],["nord-mail","Boîte mail",[88,468,247,58]],["nord-coffre","Coffre-fort",[88,528,247,58]],["nord-outils","Réglages",[6,746,68,46]],["nord-relies","Relier Claude Desktop",[1140,209,73,46]]]},"nord-relies":{"nom":"Réglages, outils reliés","entreprise":"Studio Nord","boutons":[["nord-tiktok","Studio Nord",[6,50,68,78]],["lune-instagram","Café Lune",[6,132,68,78]],["vega-linkedin","Atelier Vega",[6,214,68,78]],["nord-tiktok","TikTok",[88,92,247,58]],["nord-instagram","Instagram",[88,152,247,58]],["nord-facebook","Facebook",[88,212,247,58]],["nord-mail","Boîte mail",[88,468,247,58]],["nord-coffre","Coffre-fort",[88,528,247,58]],["nord-outils","Réglages",[6,746,68,46]]]}};
+const COULEURS = { nord: ["#6a96ff", "#63e2ff"], lune: ["#ffb867", "#ff8fb0"], vega: ["#3fd9a6", "#a6ec7c"] };
+const fenetre = document.getElementById("fenetre"), onglets = document.getElementById("onglets"), essai = document.getElementById("essai");
+let ici = "", touche = false;
+function montrer(cle) {
+  const v = VUES[cle], groupe = cle.split("-")[0], avant = fenetre.querySelector("img:last-of-type");
+  const image = new Image(2560, 1600); image.src = `images/${cle}.webp`; image.alt = v.nom;
+  image.decode().catch(() => {}).then(() => {
+    if (ici !== cle) return;
+    fenetre.classList.toggle("volet", !!avant && avant.dataset.groupe !== groupe);
+    image.dataset.groupe = groupe; if (avant) { image.className = "venir"; image.addEventListener("animationend", () => avant.remove(), { once: true }); }
+    fenetre.querySelectorAll("img").forEach((i) => { if (i !== avant) i.remove(); });
+    fenetre.prepend(...[avant, image].filter(Boolean));
+    essai.style.setProperty("--a", COULEURS[groupe][0]); essai.style.setProperty("--b", COULEURS[groupe][1]);
+  });
+  const change = ici.split("-")[0] !== groupe; ici = cle;
+  fenetre.querySelectorAll("button").forEach((b) => b.remove());
+  onglets.replaceChildren();
+  for (const [vers, nom, [x, y, l, h]] of v.boutons) {
+    const aller = () => { touche = true; montrer(vers); };
+    const b = document.createElement("button"); b.type = "button"; b.ariaLabel = nom; b.onclick = aller;
+    if (/^Relier/.test(nom)) b.className = "guide";
+    b.style.cssText = `left:${x / 12.8}%;top:${y / 8}%;width:${l / 12.8}%;height:${h / 8}%`;
+    if (!touche && nom === "Café Lune") b.className = "guide";
+    fenetre.append(b);
+    const o = document.createElement("button"); o.type = "button"; o.textContent = nom; o.onclick = aller; o.ariaPressed = String(vers === cle || (nom === v.entreprise)); onglets.append(o);
+  }
+  if (change) v.boutons.forEach(([k]) => { if (k !== cle) new Image().src = `images/${k}.webp`; });
+}
+new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); montrer("nord-tiktok"); } }, { rootMargin: "600px" }).observe(essai);
+
+// La demande à l'IA, rejouée étape par étape : la page de TikTok suit la conversation.
+const suite = document.getElementById("suite"), gestes = [...document.querySelectorAll("#gestes li")], reponse = document.querySelector(".reponse");
+const ETAPES = [[0, "nord-tiktok"], [900, "ia-vide"], [2100, "ia-photo"], [3200, "ia-pleine"], [4500, "ia-pleine"], [5300, "ia-envoyee"]]; let partie = 0;
+function rejouer() {
+  const moi = ++partie; gestes.concat(reponse).forEach((e) => e.classList.add("attend"));
+  const images = ETAPES.map(([, n]) => { const i = new Image(2560, 1600); i.src = `images/${n}.webp`; i.alt = "Le logiciel publie la photo sur le TikTok de Studio Nord."; return i; });
+  Promise.all(images.map((i) => i.decode().catch(() => {}))).then(() => ETAPES.forEach(([de], k) => setTimeout(() => {
+    if (moi !== partie) return;
+    (gestes[k] ?? reponse).classList.remove("attend");
+    images[k].className = "venir"; suite.append(images[k]); setTimeout(() => { while (suite.children.length > 1 && suite.lastElementChild === images[k]) suite.firstElementChild.remove(); }, 260);
+  }, de)));
+}
+document.getElementById("rejouer").onclick = rejouer;
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); rejouer(); } }, { threshold: .5 }).observe(suite);
+
+const themes = document.querySelector(".themes"); themes.querySelector("input").oninput = (e) => themes.style.setProperty("--c", e.target.value + "%");
+</script>
+</body>
+</html>
