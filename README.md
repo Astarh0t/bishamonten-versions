@@ -17,6 +17,8 @@ Logiciel pour Windows, fait en **Rust**, avec **Tauri**.
 - **Un connecteur MCP pour ton IA.** Elle publie, ouvre un compte ou lit une page à ta demande.
 - **Un coffre-fort sur ton PC.** Chiffré, rangé par entreprise. Toi seul l'ouvres.
 - **Un dossier par entreprise.** Sa fiche en PDF et ses logos sont rangés sur ton PC, là où tu veux, et se mettent à jour tout seuls.
+- **Rester connecté.** Tes comptes restent connectés quand tu quittes le logiciel, si le site le permet. Tu le règles compte par compte.
+- **Une sauvegarde complète.** Tout tient dans un seul fichier protégé, que tu restaures sur ce PC ou sur un autre.
 
 ## Le connecteur MCP
 
@@ -47,6 +49,12 @@ Dans les Réglages, clique « Chercher une mise à jour », puis « Mettre à jo
 
 Chaque mise à jour est vérifiée avant de s'installer, et une copie de tes données est faite avant.
 
+## Sauvegarder et restaurer
+
+Dans les Réglages, « Sauvegarde » met tout dans un seul fichier : entreprises, comptes, boîtes mail, coffre-fort et dossier « Sociétés ». Il est protégé par ton mot de passe maître, et ton code de secours l'ouvre aussi. Range-le où tu veux, par exemple sur une clé USB.
+
+« Restaurer » remet tout comme au jour de la sauvegarde. Sur un autre PC, tu te reconnectes ensuite à tes comptes. Pendant 30 jours, « Revenir à avant » annule la restauration.
+
 ## Désinstaller
 
 Passe par la liste des applications de Windows. Tes données restent sur ton PC.
@@ -57,7 +65,7 @@ Bishamonten range tes entreprises, tes comptes et tes connexions sur ton PC. Si 
 
 ## In English
 
-Bishamonten is a Windows desktop app, built in Rust with Tauri, that keeps all your accounts in one window, sorted by company. Each account keeps its own sign-in, and you switch in one click. It has an encrypted password vault stored on your PC, and a built-in MCP connector: link Claude Desktop or Codex once, ask in your chat, and the AI works in the accounts you are already signed in to. Your passwords stay safe on your PC. The app itself is in French. [Download the latest version](https://github.com/Astarh0t/bishamonten-versions/releases/latest) and run the file ending in `-setup.exe`.
+Bishamonten is a Windows desktop app, built in Rust with Tauri, that keeps all your accounts in one window, sorted by company. Each account keeps its own sign-in, and you switch in one click. It has an encrypted password vault stored on your PC, and a built-in MCP connector: link Claude Desktop or Codex once, ask in your chat, and the AI works in the accounts you are already signed in to. Your passwords stay safe on your PC. A full backup fits in one protected file that you can restore on this PC or another one. The app itself is in French. [Download the latest version](https://github.com/Astarh0t/bishamonten-versions/releases/latest) and run the file ending in `-setup.exe`.
 
 ---
 
