@@ -6,6 +6,8 @@
 
 Tous les réseaux de toutes tes entreprises au même endroit. Plus de mots de passe à retaper, plus de comptes à déconnecter.
 
+Logiciel pour Windows, fait en **Rust**, avec **Tauri**.
+
 **[Voir la présentation et essayer la démo](https://astarh0t.github.io/bishamonten-versions/)** · **[Télécharger la dernière version](https://github.com/Astarh0t/bishamonten-versions/releases/latest)**
 
 ## Ce qu'il fait
@@ -14,6 +16,7 @@ Tous les réseaux de toutes tes entreprises au même endroit. Plus de mots de pa
 - **Un clic, une autre entreprise.** Chacune a son nom, son logo et ses couleurs.
 - **Un connecteur MCP pour ton IA.** Elle publie, ouvre un compte ou lit une page à ta demande.
 - **Un coffre-fort sur ton PC.** Chiffré, rangé par entreprise. Toi seul l'ouvres.
+- **Un dossier par entreprise.** Sa fiche en PDF et ses logos sont rangés sur ton PC, là où tu veux, et se mettent à jour tout seuls.
 
 ## Le connecteur MCP
 
@@ -23,7 +26,7 @@ Tous les réseaux de toutes tes entreprises au même endroit. Plus de mots de pa
 
 <p align="center"><img src="images/lune-instagram.webp" alt="L'entreprise Café Lune ouverte sur Instagram" width="49%"> <img src="images/vega-linkedin.webp" alt="L'entreprise Atelier Vega ouverte sur LinkedIn" width="49%"></p>
 
-Démonstration réalisée avec des entreprises d'exemple. Ici, tu trouves les versions prêtes à installer et la page de présentation.
+Démonstration réalisée avec des entreprises d'exemple. Ici, tu trouves les versions prêtes à installer et la page de présentation. Le code du logiciel n'est pas publié.
 
 ## Installer
 
@@ -54,7 +57,7 @@ Bishamonten range tes entreprises, tes comptes et tes connexions sur ton PC. Si 
 
 ## In English
 
-Bishamonten is a Windows desktop app that keeps all your accounts in one window, sorted by company. Each account keeps its own sign-in, and you switch in one click. It has an encrypted password vault stored on your PC, and a built-in MCP connector: link Claude Desktop or Codex once, ask in your chat, and the AI works in the accounts you are already signed in to. Your passwords stay safe on your PC. The app itself is in French. [Download the latest version](https://github.com/Astarh0t/bishamonten-versions/releases/latest) and run the file ending in `-setup.exe`.
+Bishamonten is a Windows desktop app, built in Rust with Tauri, that keeps all your accounts in one window, sorted by company. Each account keeps its own sign-in, and you switch in one click. It has an encrypted password vault stored on your PC, and a built-in MCP connector: link Claude Desktop or Codex once, ask in your chat, and the AI works in the accounts you are already signed in to. Your passwords stay safe on your PC. The app itself is in French. [Download the latest version](https://github.com/Astarh0t/bishamonten-versions/releases/latest) and run the file ending in `-setup.exe`.
 
 ---
 
